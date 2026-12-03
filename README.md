@@ -93,6 +93,6 @@ Depois acesse `http://localhost:4173`.
 
 ## Contato
 
-- E-mail: [contato@almeidastack.com.br](mailto:contato@almeidastack.com.br)
+- E-mail: [contato@almeidastack.com](mailto:contato@almeidastack.com)
 - LinkedIn: [Almeida Stack Tecnologia](https://www.linkedin.com/company/almeida-stack-tecnologia/)
 - GitHub: [Almeida-Stack-Tecnologia](https://github.com/Almeida-Stack-Tecnologia)
