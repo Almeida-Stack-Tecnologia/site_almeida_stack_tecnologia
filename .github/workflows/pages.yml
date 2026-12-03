@@ -25,7 +25,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site
-          cp index.html .nojekyll CNAME _site/
+          cp index.html .nojekyll CNAME robots.txt sitemap.xml _site/
           cp -r assets src _site/
       - uses: actions/upload-pages-artifact@v3
         with:

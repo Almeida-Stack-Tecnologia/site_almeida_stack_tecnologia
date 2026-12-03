@@ -10,7 +10,7 @@ export const LANGUAGES = [
 export const TRANSLATIONS = {
   en: {
     // Metadados e acessibilidade
-    "Almeida Stack Tecnologia Ltda: desenvolvimento de software sob medida — sistemas web, APIs, aplicativos, nuvem e IoT.": "Almeida Stack Tecnologia Ltda: custom software development — web systems, APIs, apps, cloud and IoT.",
+    "Desenvolvimento de software sob medida: sistemas web, APIs e integrações, aplicativos, cloud e IoT, com suporte técnico e manutenção. Fale com a Almeida Stack.": "Custom software development: web systems, APIs and integrations, apps, cloud and IoT, plus technical support and maintenance. Talk to Almeida Stack.",
     "Tecnologia sob medida. Web, mobile, cloud e IoT.": "Technology built to fit. Web, mobile, cloud and IoT.",
     "Voltar ao topo": "Back to top",
     "Almeida Stack, voltar ao início": "Almeida Stack, back to start",
@@ -171,7 +171,7 @@ export const TRANSLATIONS = {
 
   es: {
     // Metadados e acessibilidade
-    "Almeida Stack Tecnologia Ltda: desenvolvimento de software sob medida — sistemas web, APIs, aplicativos, nuvem e IoT.": "Almeida Stack Tecnologia Ltda: desarrollo de software a la medida — sistemas web, APIs, aplicaciones, nube e IoT.",
+    "Desenvolvimento de software sob medida: sistemas web, APIs e integrações, aplicativos, cloud e IoT, com suporte técnico e manutenção. Fale com a Almeida Stack.": "Desarrollo de software a la medida: sistemas web, APIs e integraciones, aplicaciones, nube e IoT, con soporte técnico y mantenimiento. Platica con Almeida Stack.",
     "Tecnologia sob medida. Web, mobile, cloud e IoT.": "Tecnología a la medida. Web, móvil, nube e IoT.",
     "Voltar ao topo": "Volver arriba",
     "Almeida Stack, voltar ao início": "Almeida Stack, volver al inicio",
