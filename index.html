@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almeida Stack Tecnologia</title>
+  <meta name="description" content="Almeida Stack Tecnologia Ltda: desenvolvimento de software sob medida — sistemas web, APIs, aplicativos, nuvem e IoT.">
+  <meta name="theme-color" content="#0e0d11">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Almeida Stack Tecnologia">
+  <meta property="og:description" content="Tecnologia sob medida. Web, mobile, cloud e IoT.">
+  <meta property="og:image" content="./assets/brand/og-image-1200x630.png">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./src/styles/main.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Voltar ao topo">
+    <svg class="back-to-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="back-to-top__track" cx="24" cy="24" r="21"/>
+      <circle class="back-to-top__fill" cx="24" cy="24" r="21" pathLength="100"/>
+    </svg>
+    <svg class="back-to-top__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15V5m0 0-5 5m5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand-link" href="#inicio" aria-label="Almeida Stack, voltar ao início">
+        <img class="brand-link__img brand-link__img--on-dark" src="./assets/brand/logo-horizontal-dark.svg" alt="Almeida Stack" width="168" height="39">
+        <img class="brand-link__img brand-link__img--on-light" src="./assets/brand/logo-horizontal-light.svg" alt="" aria-hidden="true" width="168" height="39">
+      </a>
+
+      <nav class="site-nav" data-nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" data-nav-link href="#servicos">Serviços</a></li>
+          <li><a class="nav-link" data-nav-link href="#projetos">Projetos</a></li>
+          <li><a class="nav-link" data-nav-link href="#parceiros">Clientes</a></li>
+          <li><a class="nav-link" data-nav-link href="#processo">Processo</a></li>
+          <li><a class="nav-link" data-nav-link href="#duvidas">Dúvidas</a></li>
+          <li class="nav-mobile-cta"><a class="btn btn--primary" data-nav-link href="#contato">Fale com a gente</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma" data-lang-switch>
+          <button class="lang-switch__btn" type="button" data-lang="pt" aria-pressed="true" aria-label="Português" title="Português">
+            <img src="./assets/flags/br.svg" alt="" width="22" height="22" data-i18n-skip>
+          </button>
+          <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English">
+            <img src="./assets/flags/us.svg" alt="" width="22" height="22" data-i18n-skip>
+          </button>
+          <button class="lang-switch__btn" type="button" data-lang="es" aria-pressed="false" aria-label="Español (México)" title="Español (México)">
+            <img src="./assets/flags/mx.svg" alt="" width="22" height="22" data-i18n-skip>
+          </button>
+        </div>
+        <a class="btn btn--primary btn--sm header-cta" href="#contato">Fale com a gente</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Abrir menu">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero" data-shader-bg>
+      <canvas class="bg-canvas" data-shader-canvas aria-hidden="true"></canvas>
+      <div class="hero__aurora" aria-hidden="true">
+        <span class="blob blob--ruby"></span>
+        <span class="blob blob--violet"></span>
+        <span class="blob blob--blue"></span>
+        <span class="blob blob--amber"></span>
+      </div>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="kicker kicker--light" data-reveal>Almeida Stack Tecnologia</p>
+          <h1 class="hero__title" data-reveal>Tecnologia <span class="text-gradient">sob medida.</span></h1>
+          <p class="hero__lead" data-reveal>
+            Projetamos e desenvolvemos sistemas web, APIs, aplicativos e soluções conectadas — da nuvem ao hardware — com a mesma dedicação que colocamos nos nossos próprios produtos.
+          </p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--primary btn--lg" href="#contato">Começar um projeto <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--glass btn--lg" href="#projetos">Ver projetos</a>
+          </div>
+        </div>
+
+        <div class="hero__stage" data-hero-stage>
+          <canvas class="hero__canvas" data-hero-canvas aria-label="Escultura interativa em três dimensões do símbolo da Almeida Stack"></canvas>
+          <div class="hero__fallback" aria-hidden="true">
+            <img src="./assets/brand/symbol-dark.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero__specs">
+        <div class="hero__spec" data-reveal style="--tone-a:#e0243a;--tone-b:#ff6b5b">
+          <p class="hero__spec-title">Serviços sob medida</p>
+          <p class="hero__spec-desc">Sistemas web, APIs, apps e nuvem para empresas.</p>
+        </div>
+        <div class="hero__spec" data-reveal style="--tone-a:#8a8680;--tone-b:#c9c5bd">
+          <p class="hero__spec-title">Produtos próprios</p>
+          <p class="hero__spec-desc">Projetos criados e mantidos por nós.</p>
+        </div>
+        <div class="hero__spec" data-reveal style="--tone-a:#b81530;--tone-b:#b8b5ae">
+          <p class="hero__spec-title">Hardware & IoT</p>
+          <p class="hero__spec-desc">Arduino e ESP32 conectados à nuvem.</p>
+        </div>
+      </div>
+
+      <div class="hero__wave" aria-hidden="true"></div>
+    </section>
+
+    <!-- TECNOLOGIAS -->
+    <section id="tecnologias" class="band band--paper band--tight">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <p class="kicker">Nossa stack</p>
+          <h2 class="section-title">Ferramentas oficiais <span class="text-gradient">escolhidas a dedo</span></h2>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Tecnologias utilizadas pela Almeida Stack">
+        <div class="marquee__track" data-marquee-row="0"></div>
+        <div class="marquee__track marquee__track--reverse" data-marquee-row="1"></div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="band band--paper">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="kicker">O que fazemos</p>
+          <h2 class="section-title">Do primeiro rascunho ao sistema em produção.</h2>
+          <p class="section-lead">Um time enxuto, técnico e próximo do cliente. Entendemos o problema, escolhemos a tecnologia certa e entregamos software que dura.</p>
+        </div>
+
+        <div class="services">
+          <article class="service-card" data-glow data-reveal style="--tone-a:#e0243a;--tone-b:#ff6b5b">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 8.5h18M8 21h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3 class="service-card__title">Sistemas web sob medida</h3>
+            <p class="service-card__desc">Portais, painéis administrativos e plataformas SaaS em Ruby on Rails e Vue.js, pensados para a rotina real da sua empresa.</p>
+          </article>
+
+          <article class="service-card" data-glow data-reveal style="--tone-a:#b81530;--tone-b:#e0243a">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="service-card__title">APIs & integrações</h3>
+            <p class="service-card__desc">Back-ends robustos em Rails, Spring Boot e Python, conectando ERPs, gateways e serviços de terceiros.</p>
+          </article>
+
+          <article class="service-card" data-glow data-reveal style="--tone-a:#4a4852;--tone-b:#b8b5ae">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3 class="service-card__title">Aplicativos mobile</h3>
+            <p class="service-card__desc">Apps Android e iOS com Flutter e Dart: uma base de código, visual nativo e publicação nas lojas.</p>
+          </article>
+
+          <article class="service-card" data-glow data-reveal style="--tone-a:#8a8680;--tone-b:#c9c5bd">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.5 4.5 0 0 1-.5 9H7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="service-card__title">Cloud & DevOps</h3>
+            <p class="service-card__desc">Deploy contínuo e infraestrutura previsível em AWS, Oracle Cloud, Vercel e Render, com Postgres serverless no Neon.</p>
+          </article>
+
+          <article class="service-card" data-glow data-reveal style="--tone-a:#2b2b33;--tone-b:#6b6973">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 2.5v3M14.5 2.5v3M9.5 18.5v3M14.5 18.5v3M2.5 9.5h3M2.5 14.5h3M18.5 9.5h3M18.5 14.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3 class="service-card__title">Hardware & IoT</h3>
+            <p class="service-card__desc">Firmware para Arduino e ESP32, sensores e telemetria via MQTT ou HTTP direto para o seu painel na nuvem.</p>
+          </article>
+
+          <article class="service-card" data-glow data-reveal style="--tone-a:#920f22;--tone-b:#e0243a">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M7 10.5v3M5.5 12h3M15.5 11h.01M17.5 13h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </span>
+            <h3 class="service-card__title">Desktop & jogos</h3>
+            <p class="service-card__desc">Apps nativos para Linux e jogos desenvolvidos em Godot, do protótipo ao lançamento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="band band--night">
+      <div class="band__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header section-header--row" data-reveal>
+          <div>
+            <p class="kicker kicker--light">Projetos</p>
+            <h2 class="section-title">Feito pela <span class="text-gradient">Almeida Stack</span>.</h2>
+          </div>
+          <p class="section-lead">Produtos que idealizamos, desenvolvemos e mantemos — a vitrine do que entregamos para nossos clientes.</p>
+        </div>
+      </div>
+
+      <div class="cf cf--projects" data-projects data-reveal tabindex="0" aria-roledescription="carrossel" aria-label="Projetos da Almeida Stack">
+        <div class="cf__stage" data-cf-stage>
+          <article class="cf__slide project-card project-card--cta" data-cf-slide data-cf-label="seu projeto" data-project-cta>
+            <div class="project-card__inner tilt">
+              <div class="project-card__cta">
+                <img src="./assets/brand/symbol-mono-ruby.svg" alt="" width="72" height="72" class="project-card__symbol" draggable="false">
+                <p class="project-card__cta-title">O próximo projeto pode ser o seu.</p>
+                <p class="project-card__cta-desc">Tem uma ideia, um processo manual ou um sistema antigo pedindo socorro? A gente tira do papel.</p>
+                <a class="btn btn--light" href="#contato">Começar um projeto <span class="btn__arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="cf__controls">
+          <button class="cf__arrow" type="button" data-cf-prev aria-label="Anterior">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="cf__dots" data-cf-dots></div>
+          <button class="cf__arrow" type="button" data-cf-next aria-label="Próximo">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats" data-stats>
+          <div class="stat stat--wide" data-reveal data-glow>
+            <div class="stat__ring" aria-hidden="true" style="--ring:#ff6b4a">
+              <svg viewBox="0 0 120 120"><circle class="stat__ring-track" cx="60" cy="60" r="52"/><circle class="stat__ring-fill" cx="60" cy="60" r="52" pathLength="100"/></svg>
+              <img src="./assets/brand/symbol-dark.svg" alt="" width="44" height="44">
+            </div>
+            <div>
+              <p class="stat__value" data-count="26" data-suffix="+" data-count-stack>26+</p>
+              <p class="stat__label">ferramentas que usamos para entregar software de ponta a ponta</p>
+            </div>
+          </div>
+          <div class="stat" data-reveal data-glow>
+            <p class="stat__value" data-count="4">4</p>
+            <p class="stat__label">frentes de atuação</p>
+            <ul class="stat__tags"><li>Web</li><li>Mobile</li><li>Desktop</li><li>IoT</li></ul>
+          </div>
+          <div class="stat" data-reveal data-glow>
+            <p class="stat__value" data-count="1" data-count-clients>1</p>
+            <p class="stat__label" data-label-clients>cliente atendido</p>
+          </div>
+          <div class="stat" data-reveal data-glow>
+            <p class="stat__value" data-count="1" data-count-partners>1</p>
+            <p class="stat__label" data-label-partners>empresa parceira</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES E PARCEIROS -->
+    <section id="parceiros" class="band band--paper">
+      <div class="container">
+        <div class="section-header section-header--row" data-reveal>
+          <div>
+            <p class="kicker">Clientes e parceiros</p>
+            <h2 class="section-title">Empresas que caminham com a gente.</h2>
+          </div>
+          <p class="section-lead">Atendemos empresas com desenvolvimento sob medida e somamos forças com parceiros para entregar projetos mais completos.</p>
+        </div>
+
+        <div class="company-filters" role="group" aria-label="Filtrar empresas" data-reveal>
+          <button class="company-filter" type="button" data-company-filter="todos" aria-pressed="true">Todas <span class="company-filter__count">0</span></button>
+          <button class="company-filter" type="button" data-company-filter="cliente" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3.5 9.5A2.5 2.5 0 0 1 6 7h12a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5v-8ZM3.5 12.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Clientes <span class="company-filter__count">0</span>
+          </button>
+          <button class="company-filter" type="button" data-company-filter="parceira" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2m-4 0 2.5 2.5M11 17l-3-3m6 3 1 1a1.4 1.4 0 0 0 2-2l-4.5-4.5-1.8 1.8a2 2 0 0 1-2.8-2.8L10.5 7l-1-1-6 6 3 3M14 7.5l2-2 5 5-3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Parceiras <span class="company-filter__count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cf cf--companies" data-companies data-reveal tabindex="0" aria-roledescription="carrossel" aria-label="Clientes e parceiros">
+        <div class="cf__stage" data-cf-stage>
+          <article class="cf__slide company-card company-card--invite" data-cf-slide data-cf-label="sua empresa" data-company-invite>
+            <div class="company-card__inner tilt">
+              <span class="company-card__plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <h3 class="company-card__name">Sua empresa aqui</h3>
+              <p class="company-card__desc">Quer tirar um projeto do papel ou somar forças como parceira? Agências, consultorias e software houses são bem-vindas.</p>
+              <div class="actions">
+                <a class="btn btn--primary btn--sm" href="#contato">Ser cliente</a>
+                <a class="btn btn--ghost-light btn--sm" href="#contato">Ser parceiro</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="cf__controls cf__controls--light">
+          <button class="cf__arrow" type="button" data-cf-prev aria-label="Anterior">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="cf__dots" data-cf-dots></div>
+          <button class="cf__arrow" type="button" data-cf-next aria-label="Próximo">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section id="processo" class="band band--paper process" data-process>
+      <div class="container process__grid">
+        <div class="process__aside">
+          <div class="process__sticky">
+            <p class="kicker" data-reveal>Como trabalhamos</p>
+            <h2 class="section-title" data-reveal>Processo claro, entrega previsível.</h2>
+            <p class="section-lead" data-reveal>Você acompanha cada etapa e sabe exatamente o que está sendo construído.</p>
+
+            <div class="process__meter" data-reveal aria-hidden="true">
+              <p class="process__counter"><span data-process-current>01</span><span class="process__total">/ 04</span></p>
+              <div class="process__bar"><span></span></div>
+              <p class="process__current-name" data-process-name>Descoberta</p>
+            </div>
+          </div>
+        </div>
+
+        <ol class="process__steps">
+          <li class="process-step is-active" data-process-step data-name="Descoberta" style="--tone-a:#e0243a;--tone-b:#ff6b5b">
+            <div class="process-step__head">
+              <span class="process-step__num">01</span>
+              <span class="process-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <h3 class="process-step__title">Descoberta</h3>
+            <p class="process-step__desc">Entendemos o negócio, o problema e quem vai usar o sistema no dia a dia.</p>
+            <ul class="process-step__list">
+              <li>Conversa de imersão</li>
+              <li>Escopo e prioridades</li>
+              <li>Estimativa de prazo</li>
+            </ul>
+          </li>
+          <li class="process-step" data-process-step data-name="Protótipo" style="--tone-a:#8a8680;--tone-b:#c9c5bd">
+            <div class="process-step__head">
+              <span class="process-step__num">02</span>
+              <span class="process-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9h17M9 9v10.5" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+            </div>
+            <h3 class="process-step__title">Protótipo</h3>
+            <p class="process-step__desc">Telas e fluxos validados com você antes da primeira linha de código.</p>
+            <ul class="process-step__list">
+              <li>Fluxos e telas navegáveis</li>
+              <li>Validação com você</li>
+              <li>Ajustes antes do código</li>
+            </ul>
+          </li>
+          <li class="process-step" data-process-step data-name="Desenvolvimento" style="--tone-a:#b81530;--tone-b:#e0243a">
+            <div class="process-step__head">
+              <span class="process-step__num">03</span>
+              <span class="process-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <h3 class="process-step__title">Desenvolvimento</h3>
+            <p class="process-step__desc">Entregas curtas e frequentes, com ambiente de testes sempre disponível para você acompanhar.</p>
+            <ul class="process-step__list">
+              <li>Entregas em ciclos curtos</li>
+              <li>Ambiente de testes</li>
+              <li>Código versionado</li>
+            </ul>
+          </li>
+          <li class="process-step" data-process-step data-name="Lançamento & evolução" style="--tone-a:#4a4852;--tone-b:#b8b5ae">
+            <div class="process-step__head">
+              <span class="process-step__num">04</span>
+              <span class="process-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 15c-1.5 0-3-1.5-3-3 0-4 3-8.5 8.5-8.5 0 5.5-4.5 8.5-8.5 8.5M9 12l-4.5 1.5L6 9.5h3.5M12 15l-1.5 4.5 4-1.5V14.5M5 19l2.5-2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <h3 class="process-step__title">Lançamento & evolução</h3>
+            <p class="process-step__desc">Deploy na nuvem, monitoramento e melhorias contínuas depois do go-live.</p>
+            <ul class="process-step__list">
+              <li>Deploy na nuvem</li>
+              <li>Monitoramento</li>
+              <li>Melhorias contínuas</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DÚVIDAS -->
+    <section id="duvidas" class="band band--paper band--flush-top">
+      <div class="container faq">
+        <div class="faq__aside">
+          <div class="faq__sticky">
+            <p class="kicker" data-reveal>Dúvidas frequentes</p>
+            <h2 class="section-title" data-reveal>Antes de começar.</h2>
+            <p class="section-lead" data-reveal>Respostas rápidas para as perguntas que mais recebemos.</p>
+
+            <div class="faq__help" data-reveal>
+              <span class="faq__help-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L4 21l1.4-4.4A8.5 8.5 0 1 1 21 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 16h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <p class="faq__help-title">Ainda tem dúvidas?</p>
+              <p class="faq__help-desc">Fale direto com quem desenvolve. Respondemos rápido.</p>
+              <a class="btn btn--primary btn--sm" href="mailto:contato@almeidastack.com.br">Enviar e-mail</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <details class="faq__item" data-faq-item>
+            <summary class="faq__question"><span class="faq__num">01</span><span class="faq__text">Que tipo de projeto vocês fazem?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="faq__answer"><p>Sistemas web, APIs e integrações, aplicativos Android e iOS, software desktop para Linux e protótipos com Arduino e ESP32 — do MVP ao sistema que roda a operação da empresa.</p></div>
+          </details>
+          <details class="faq__item" data-faq-item>
+            <summary class="faq__question"><span class="faq__num">02</span><span class="faq__text">Quanto custa e quanto tempo leva um projeto?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="faq__answer"><p>Depende do escopo. Depois da conversa inicial, enviamos uma proposta com escopo, prazo e investimento, sem compromisso.</p></div>
+          </details>
+          <details class="faq__item" data-faq-item>
+            <summary class="faq__question"><span class="faq__num">03</span><span class="faq__text">O código fica com a minha empresa?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="faq__answer"><p>Sim. Repositório, documentação e acessos à infraestrutura são entregues para você.</p></div>
+          </details>
+          <details class="faq__item" data-faq-item>
+            <summary class="faq__question"><span class="faq__num">04</span><span class="faq__text">Vocês dão suporte depois da entrega?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="faq__answer"><p>Sim. Cuidamos do deploy, do monitoramento e da evolução do sistema depois do lançamento.</p></div>
+          </details>
+          <details class="faq__item" data-faq-item>
+            <summary class="faq__question"><span class="faq__num">05</span><span class="faq__text">Vocês atendem empresas fora do Brasil?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="faq__answer"><p>Sim. Trabalhamos de forma remota e atendemos em português, inglês e espanhol.</p></div>
+          </details>
+          <details class="faq__item" data-faq-item>
+            <summary class="faq__question"><span class="faq__num">06</span><span class="faq__text">Como começa um projeto?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="faq__answer"><p>Com uma conversa para entender o problema. Depois vêm escopo, protótipo das telas e cronograma de entregas.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="band band--paper band--cta">
+      <div class="container">
+        <div class="cta-card" data-reveal>
+          <div class="cta-card__aurora" aria-hidden="true"></div>
+          <h2 class="cta-card__title">Vamos tirar sua ideia do papel?</h2>
+          <p class="cta-card__lead">Sistemas web, APIs, aplicativos, software desktop ou protótipos IoT. Conte o que você precisa e respondemos rápido.</p>
+          <div class="actions">
+            <a class="btn btn--light btn--lg" href="mailto:contato@almeidastack.com.br">contato@almeidastack.com.br</a>
+            <a class="btn btn--glass btn--lg" href="https://www.linkedin.com/company/almeida-stack-tecnologia/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn</a>
+            <a class="btn btn--glass btn--lg" href="https://github.com/Almeida-Stack-Tecnologia" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer>
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <img class="site-footer__logo" src="./assets/brand/logo-horizontal-dark.svg" alt="Almeida Stack" width="168" height="39">
+        <p class="site-footer__about">Tecnologia sob medida: sistemas web, APIs, aplicativos, nuvem e IoT — e produtos próprios criados e mantidos por nós.</p>
+        <div class="site-footer__social">
+          <a class="social-btn" href="https://github.com/Almeida-Stack-Tecnologia" target="_blank" rel="noopener noreferrer" aria-label="GitHub da Almeida Stack">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.linkedin.com/company/almeida-stack-tecnologia/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da Almeida Stack">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a class="social-btn" href="mailto:contato@almeidastack.com.br" aria-label="Enviar e-mail para a Almeida Stack">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Empresa">
+        <p class="site-footer__title">Empresa</p>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#parceiros">Clientes e parceiros</a>
+        <a href="#processo">Como trabalhamos</a>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Serviços">
+        <p class="site-footer__title">Serviços</p>
+        <a href="#servicos">Sistemas web</a>
+        <a href="#servicos">Apps mobile</a>
+        <a href="#servicos">Cloud & DevOps</a>
+        <a href="#servicos">Hardware & IoT</a>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Contato">
+        <p class="site-footer__title">Contato</p>
+        <a href="mailto:contato@almeidastack.com.br">contato@almeidastack.com.br</a>
+        <a href="https://www.linkedin.com/company/almeida-stack-tecnologia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Almeida-Stack-Tecnologia" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#duvidas">Dúvidas frequentes</a>
+        <a href="#contato">Começar um projeto</a>
+      </nav>
+    </div>
+
+    <div class="footer-mark" data-footer-mark aria-hidden="true">
+      <canvas class="footer-mark__canvas" data-footer-canvas></canvas>
+      <span class="footer-mark__mask">ALMEIDA STACK</span>
+      <span class="footer-mark__outline">ALMEIDA STACK</span>
+    </div>
+
+    <div class="container site-footer__bottom">
+      <p>© 2026 Almeida Stack Tecnologia Ltda · Feito no Brasil.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
