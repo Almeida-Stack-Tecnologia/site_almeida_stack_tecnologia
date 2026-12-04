@@ -141,23 +141,27 @@ export function mountHeroScene(stageEl, canvasEl) {
     timer.update();
     const dt = Math.min(timer.getDelta(), 0.05);
 
-    if (!reducedMotion) {
+    // O giro pelo mouse vale sempre: é movimento que a própria pessoa provoca.
+    if (state.resetting) {
+      const ease = 1 - Math.exp(-4 * dt);
+      state.rotY += (state.targetY - state.rotY) * ease;
+      if (Math.abs(state.rotY - state.targetY) < 0.001) {
+        state.rotY = BASE_Y;
+        state.resetting = false;
+      }
+    } else {
+      // Inércia: a velocidade vai diminuindo, mas a rotação acumulada permanece.
+      const friction = Math.exp(-1.4 * dt);
+      state.velY *= friction;
+      state.rotY += state.velY * dt * 60;
+    }
+
+    // Com "reduzir movimento" ligado, ficam de fora a flutuação automática e o giro ao rolar.
+    if (reducedMotion) {
+      root.rotation.set(BASE_X, state.rotY, 0);
+    } else {
       state.elapsed += dt;
       const damp = 1 - Math.exp(-5.5 * dt);
-
-      if (state.resetting) {
-        const ease = 1 - Math.exp(-4 * dt);
-        state.rotY += (state.targetY - state.rotY) * ease;
-        if (Math.abs(state.rotY - state.targetY) < 0.001) {
-          state.rotY = BASE_Y;
-          state.resetting = false;
-        }
-      } else {
-        // Inércia: a velocidade vai diminuindo, mas a rotação acumulada permanece.
-        const friction = Math.exp(-1.4 * dt);
-        state.velY *= friction;
-        state.rotY += state.velY * dt * 60;
-      }
 
       // Ao rolar, a escultura gira e as camadas da "stack" se afastam.
       const scrollTarget = Math.min(window.scrollY / window.innerHeight, 1.2);
@@ -173,9 +177,6 @@ export function mountHeroScene(stageEl, canvasEl) {
       layerMap.midSlab.position.z = breath * 0.7 + spread * 0.65;
       layerMap.botSlab.position.z = spread * 0.3;
       layerMap.crossbar.position.z = -spread * 0.45;
-
-    } else {
-      root.rotation.set(-0.14, 0.28, 0);
     }
 
     renderer.render(scene, camera);

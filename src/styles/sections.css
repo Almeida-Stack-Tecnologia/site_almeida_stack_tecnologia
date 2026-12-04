@@ -216,6 +216,30 @@
   to { transform: translateX(-50%); }
 }
 
+/* Com "reduzir movimento", a faixa não corre: todas as tecnologias ficam à vista. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .marquee__track {
+    width: auto;
+    justify-content: center;
+    animation: none;
+  }
+
+  .marquee__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .marquee__list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 .logo-chip {
   display: inline-flex;
   align-items: center;

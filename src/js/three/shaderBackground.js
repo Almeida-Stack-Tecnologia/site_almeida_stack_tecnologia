@@ -181,29 +181,30 @@ export function mountShaderBackground(hostEl, canvasEl, { gain = 1, hoverOnly = 
     acc = 0;
     const step = 1 / 30;
     const damp = 1 - Math.exp(-4 * step);
-    uniforms.uTime.value += step;
+    // Com "reduzir movimento", o fluxo de cores fica parado; só o brilho do mouse reage.
+    if (!reducedMotion) uniforms.uTime.value += step;
     uniforms.uMouse.value.x += (target.x - uniforms.uMouse.value.x) * damp;
     uniforms.uMouse.value.y += (target.y - uniforms.uMouse.value.y) * damp;
     uniforms.uMouseStrength.value += (target.strength - uniforms.uMouseStrength.value) * damp * 0.8;
     renderer.render(scene, camera);
   }
 
-  if (reducedMotion) {
-    renderer.render(scene, camera);
-  } else {
-    // No modo hoverOnly, continua desenhando ~1s após sair para o fade-out terminar.
-    let idleSince = 0;
-    renderer.setAnimationLoop((time) => {
-      if (!visible) return;
-      if (hoverOnly && !hovered) {
-        if (!idleSince) idleSince = time;
-        if (time - idleSince > 1000) return;
-      } else {
-        idleSince = 0;
-      }
-      frame();
-    });
-  }
+  renderer.render(scene, camera);
+
+  // Sem mouse por cima (hoverOnly ou "reduzir movimento"), continua desenhando ~1s
+  // após sair para o fade-out terminar e depois para.
+  const idleWhenNotHovered = hoverOnly || reducedMotion;
+  let idleSince = 0;
+  renderer.setAnimationLoop((time) => {
+    if (!visible) return;
+    if (idleWhenNotHovered && !hovered) {
+      if (!idleSince) idleSince = time;
+      if (time - idleSince > 1000) return;
+    } else {
+      idleSince = 0;
+    }
+    frame();
+  });
 
   if (!hoverOnly) hostEl.classList.add("has-shader-bg");
 

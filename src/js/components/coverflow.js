@@ -149,8 +149,8 @@ export function mountCoverflow(root, { autoplay = 5200, spread = 0.78, angle = 3
 
 // Inclinação 3D que segue o mouse (efeito "tilt") e define --mx/--my para o brilho.
 export function mountTilt(selector, { max = 8 } = {}) {
+  // Vale mesmo com "reduzir movimento": a inclinação só acontece sob o mouse da pessoa.
   const cards = qsa(selector);
-  if (reducedMotion()) return () => {};
 
   function onMove(event) {
     const card = event.currentTarget;
