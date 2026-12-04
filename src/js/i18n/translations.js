@@ -39,16 +39,16 @@ export const TRANSLATIONS = {
     "Fale com a gente": "Talk to us",
 
     // Topo
-    "Tecnologia": "Technology",
-    "sob medida.": "built to fit.",
-    "Projetamos e desenvolvemos sistemas web, APIs, aplicativos e soluções conectadas — da nuvem ao hardware — com a mesma dedicação que colocamos nos nossos próprios produtos.": "We design and build web systems, APIs, apps and connected solutions — from the cloud to the hardware — with the same care we put into our own products.",
+    "Tecnologia sob medida, da nuvem ao hardware.": "Technology built to fit, from the cloud to the hardware.",
+    "Sistemas web, APIs, aplicativos e IoT para empresas, feitos com o mesmo cuidado que colocamos nos nossos próprios produtos.": "Web systems, APIs, apps and IoT for businesses, built with the same care we put into our own products.",
     "Começar um projeto": "Start a project",
     "Ver projetos": "See projects",
-    "Serviços sob medida": "Custom services",
-    "Sistemas web, APIs, apps e nuvem para empresas.": "Web systems, APIs, apps and cloud for businesses.",
-    "Produtos próprios": "Our own products",
-    "Projetos criados e mantidos por nós.": "Projects we create and maintain.",
-    "Arduino e ESP32 conectados à nuvem.": "Arduino and ESP32 connected to the cloud.",
+    "Sistemas web": "Web systems",
+    "APIs e integrações": "APIs and integrations",
+    "Aplicativos": "Apps",
+    "Nuvem": "Cloud",
+    "Hardware e IoT": "Hardware and IoT",
+    "Role para conhecer": "Scroll to explore",
 
     // Tecnologias
     "Nossa stack": "Our stack",
@@ -72,7 +72,7 @@ export const TRANSLATIONS = {
 
     // Projetos
     "Feito pela": "Built by",
-    "Produtos que idealizamos, desenvolvemos e mantemos — a vitrine do que entregamos para nossos clientes.": "Products we conceive, build and maintain — a showcase of what we deliver to our clients.",
+    "Produtos que idealizamos, desenvolvemos e mantemos. São a vitrine do que entregamos para nossos clientes.": "Products we conceive, build and maintain. They showcase what we deliver to our clients.",
     "O próximo projeto pode ser o seu.": "The next project could be yours.",
     "Tem uma ideia, um processo manual ou um sistema antigo pedindo socorro? A gente tira do papel.": "Got an idea, a manual process or an old system crying for help? We'll make it happen.",
     "Produto próprio · Desktop Linux + Web": "Own product · Linux desktop + Web",
@@ -150,7 +150,7 @@ export const TRANSLATIONS = {
     "Vocês atendem empresas fora do Brasil?": "Do you work with companies outside Brazil?",
     "Sim. Trabalhamos de forma remota e atendemos em português, inglês e espanhol.": "Yes. We work remotely and serve clients in Portuguese, English and Spanish.",
     "Que tipo de projeto vocês fazem?": "What kind of projects do you take on?",
-    "Sistemas web, APIs e integrações, aplicativos Android e iOS, software desktop para Linux e protótipos com Arduino e ESP32 — do MVP ao sistema que roda a operação da empresa.": "Web systems, APIs and integrations, Android and iOS apps, Linux desktop software and Arduino/ESP32 prototypes — from an MVP to the system that runs your company's operations.",
+    "Sistemas web, APIs e integrações, aplicativos Android e iOS, software desktop para Linux e protótipos com Arduino e ESP32. Do MVP ao sistema que roda a operação da empresa.": "Web systems, APIs and integrations, Android and iOS apps, Linux desktop software and Arduino/ESP32 prototypes. From an MVP to the system that runs your company's operations.",
     "O código fica com a minha empresa?": "Does my company own the code?",
     "Sim. Repositório, documentação e acessos à infraestrutura são entregues para você.": "Yes. The repository, documentation and infrastructure access are handed over to you.",
     "Vocês dão suporte depois da entrega?": "Do you provide support after delivery?",
@@ -161,7 +161,7 @@ export const TRANSLATIONS = {
     // Contato e rodapé
     "Vamos tirar sua ideia do papel?": "Shall we bring your idea to life?",
     "Sistemas web, APIs, aplicativos, software desktop ou protótipos IoT. Conte o que você precisa e respondemos rápido.": "Web systems, APIs, apps, desktop software or IoT prototypes. Tell us what you need and we'll get back to you fast.",
-    "Tecnologia sob medida: sistemas web, APIs, aplicativos, nuvem e IoT — e produtos próprios criados e mantidos por nós.": "Technology built to fit: web systems, APIs, apps, cloud and IoT — plus our own products, created and maintained by us.",
+    "Tecnologia sob medida: sistemas web, APIs, aplicativos, nuvem e IoT, além de produtos próprios criados e mantidos por nós.": "Technology built to fit: web systems, APIs, apps, cloud and IoT, plus our own products, created and maintained by us.",
     "Empresa": "Company",
     "Sistemas web": "Web systems",
     "Apps mobile": "Mobile apps",
@@ -200,17 +200,16 @@ export const TRANSLATIONS = {
     "Fale com a gente": "Platiquemos",
 
     // Topo
-    "Tecnologia": "Tecnología",
-    "sob medida.": "a la medida.",
-    "Projetamos e desenvolvemos sistemas web, APIs, aplicativos e soluções conectadas — da nuvem ao hardware — com a mesma dedicação que colocamos nos nossos próprios produtos.": "Diseñamos y desarrollamos sistemas web, APIs, aplicaciones y soluciones conectadas — de la nube al hardware — con la misma dedicación que ponemos en nuestros propios productos.",
+    "Tecnologia sob medida, da nuvem ao hardware.": "Tecnología a la medida, de la nube al hardware.",
+    "Sistemas web, APIs, aplicativos e IoT para empresas, feitos com o mesmo cuidado que colocamos nos nossos próprios produtos.": "Sistemas web, APIs, aplicaciones e IoT para empresas, hechos con el mismo cuidado que ponemos en nuestros propios productos.",
     "Começar um projeto": "Iniciar un proyecto",
     "Ver projetos": "Ver proyectos",
-    "Serviços sob medida": "Servicios a la medida",
-    "Sistemas web, APIs, apps e nuvem para empresas.": "Sistemas web, APIs, apps y nube para empresas.",
-    "Produtos próprios": "Productos propios",
-    "Projetos criados e mantidos por nós.": "Proyectos creados y mantenidos por nosotros.",
-    "Hardware & IoT": "Hardware e IoT",
-    "Arduino e ESP32 conectados à nuvem.": "Arduino y ESP32 conectados a la nube.",
+    "Sistemas web": "Sistemas web",
+    "APIs e integrações": "APIs e integraciones",
+    "Aplicativos": "Aplicaciones",
+    "Nuvem": "Nube",
+    "Hardware e IoT": "Hardware e IoT",
+    "Role para conhecer": "Desliza para conocer",
 
     // Tecnologias
     "Nossa stack": "Nuestro stack",
@@ -235,7 +234,7 @@ export const TRANSLATIONS = {
 
     // Projetos
     "Feito pela": "Hecho por",
-    "Produtos que idealizamos, desenvolvemos e mantemos — a vitrine do que entregamos para nossos clientes.": "Productos que ideamos, desarrollamos y mantenemos — la vitrina de lo que entregamos a nuestros clientes.",
+    "Produtos que idealizamos, desenvolvemos e mantemos. São a vitrine do que entregamos para nossos clientes.": "Productos que ideamos, desarrollamos y mantenemos. Son la vitrina de lo que entregamos a nuestros clientes.",
     "O próximo projeto pode ser o seu.": "El próximo proyecto puede ser el tuyo.",
     "Tem uma ideia, um processo manual ou um sistema antigo pedindo socorro? A gente tira do papel.": "¿Tienes una idea, un proceso manual o un sistema viejo pidiendo ayuda? Nosotros lo hacemos realidad.",
     "Produto próprio · Desktop Linux + Web": "Producto propio · Escritorio Linux + Web",
@@ -315,7 +314,7 @@ export const TRANSLATIONS = {
     "Vocês atendem empresas fora do Brasil?": "¿Atienden empresas fuera de Brasil?",
     "Sim. Trabalhamos de forma remota e atendemos em português, inglês e espanhol.": "Sí. Trabajamos de forma remota y atendemos en portugués, inglés y español.",
     "Que tipo de projeto vocês fazem?": "¿Qué tipo de proyectos hacen?",
-    "Sistemas web, APIs e integrações, aplicativos Android e iOS, software desktop para Linux e protótipos com Arduino e ESP32 — do MVP ao sistema que roda a operação da empresa.": "Sistemas web, APIs e integraciones, apps Android e iOS, software de escritorio para Linux y prototipos con Arduino y ESP32 — desde el MVP hasta el sistema que opera tu empresa.",
+    "Sistemas web, APIs e integrações, aplicativos Android e iOS, software desktop para Linux e protótipos com Arduino e ESP32. Do MVP ao sistema que roda a operação da empresa.": "Sistemas web, APIs e integraciones, apps Android e iOS, software de escritorio para Linux y prototipos con Arduino y ESP32. Desde el MVP hasta el sistema que opera tu empresa.",
     "O código fica com a minha empresa?": "¿El código se queda con mi empresa?",
     "Sim. Repositório, documentação e acessos à infraestrutura são entregues para você.": "Sí. El repositorio, la documentación y los accesos a la infraestructura se te entregan.",
     "Vocês dão suporte depois da entrega?": "¿Dan soporte después de la entrega?",
@@ -326,7 +325,7 @@ export const TRANSLATIONS = {
     // Contato e rodapé
     "Vamos tirar sua ideia do papel?": "¿Hacemos realidad tu idea?",
     "Sistemas web, APIs, aplicativos, software desktop ou protótipos IoT. Conte o que você precisa e respondemos rápido.": "Sistemas web, APIs, aplicaciones, software de escritorio o prototipos IoT. Cuéntanos qué necesitas y te respondemos rápido.",
-    "Tecnologia sob medida: sistemas web, APIs, aplicativos, nuvem e IoT — e produtos próprios criados e mantidos por nós.": "Tecnología a la medida: sistemas web, APIs, aplicaciones, nube e IoT — y productos propios creados y mantenidos por nosotros.",
+    "Tecnologia sob medida: sistemas web, APIs, aplicativos, nuvem e IoT, além de produtos próprios criados e mantidos por nós.": "Tecnología a la medida: sistemas web, APIs, aplicaciones, nube e IoT, además de productos propios creados y mantenidos por nosotros.",
     "Empresa": "Empresa",
     "Sistemas web": "Sistemas web",
     "Apps mobile": "Apps móviles",

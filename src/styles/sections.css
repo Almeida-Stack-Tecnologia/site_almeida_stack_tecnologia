@@ -29,8 +29,13 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-top: calc(var(--nav-height) + clamp(2.5rem, 7vw, 5rem));
-  padding-bottom: clamp(5rem, 10vw, 8rem);
+  /* O topo ocupa exatamente a tela: a próxima seção só aparece ao rolar. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--nav-height) + clamp(1.5rem, 4vh, 3rem));
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
   background: radial-gradient(120% 90% at 70% 0%, #1f1b22 0%, var(--night) 55%);
   color: var(--ink-light);
 }
@@ -74,32 +79,47 @@
 }
 
 .hero__inner {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
+/* Nome da empresa em destaque, numa linha só (o tamanho acompanha a largura da coluna). */
 .hero__title {
-  font-size: var(--text-hero);
+  font-size: clamp(2.6rem, 6.6vw, 5.3rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
-  margin-bottom: 1.5rem;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  margin-bottom: clamp(1rem, 2.5vh, 1.6rem);
+}
+
+.hero__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #fff;
+  max-width: 24ch;
+  text-wrap: balance;
+  margin-bottom: 0.9rem;
 }
 
 .hero__lead {
   font-size: var(--text-lead);
   line-height: 1.65;
-  color: #cfcbc3;
-  max-width: 52ch;
-  margin-bottom: 2.25rem;
+  color: var(--ink-light-muted);
+  max-width: 46ch;
+  margin-bottom: clamp(1.5rem, 4vh, 2.25rem);
 }
 
 .hero__stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.95;
+  height: min(64vh, 600px);
   min-height: 340px;
   transform: translateY(calc(var(--hero-exit, 0) * 70px));
   opacity: calc(1 - var(--hero-exit, 0) * 0.8);
@@ -126,45 +146,78 @@
 }
 
 .hero__fallback img {
-  width: min(260px, 60%);
+  width: min(400px, 70%);
 }
 
-.hero__specs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+/* Faixa no pé do topo: áreas de atuação e convite para rolar. */
+.hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.hero__spec {
+.hero__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #d6d2ca;
+}
+
+.hero__areas li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero__areas li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ruby, #e0243a);
+}
+
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-light-muted);
+  transition: color 0.2s ease;
+}
+
+.hero__scroll:hover {
+  color: #fff;
+}
+
+.hero__scroll-line {
   position: relative;
-  padding: 1.15rem 1.3rem 1.2rem;
-  border-radius: var(--radius-md);
-  background: rgba(22, 21, 26, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 1px;
+  height: 34px;
   overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
 }
 
-.hero__spec::before {
+.hero__scroll-line::after {
   content: "";
   position: absolute;
   left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--tone-a), var(--tone-b));
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: #ff6b5b;
+  animation: scroll-cue 2.2s ease-in-out infinite;
 }
 
-.hero__spec-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 0.2rem;
-}
-
-.hero__spec-desc {
-  font-size: var(--text-sm);
-  color: var(--ink-light-muted);
+@keyframes scroll-cue {
+  to { top: 100%; }
 }
 
 /* Curva clara no fim do topo: some no topo da página e cresce ao rolar. */
@@ -1709,8 +1762,14 @@
   .hero__stage {
     order: -1;
     width: min(300px, 70vw);
+    height: auto;
+    aspect-ratio: 1 / 0.95;
     min-height: 0;
     margin: 0 auto -1rem;
+  }
+
+  .hero__scroll {
+    display: none;
   }
 
   .blob--ruby { width: 80vw; height: 80vw; left: 20%; }
@@ -1728,9 +1787,12 @@
 }
 
 @media (max-width: 640px) {
-  .services,
-  .hero__specs {
+  .services {
     grid-template-columns: 1fr;
+  }
+
+  .hero__title {
+    font-size: 13vw;
   }
 
   .actions .btn--lg {

@@ -75,6 +75,18 @@ h3 {
   outline-offset: 3px;
 }
 
+/* Sem cursor de texto piscando ao clicar em textos (navegação com cursor, F7);
+   campos de formulário continuam com o cursor normal. */
+body {
+  caret-color: transparent;
+}
+
+input,
+textarea,
+[contenteditable] {
+  caret-color: auto;
+}
+
 ::selection {
   background: rgba(224, 36, 58, 0.28);
 }

@@ -17,7 +17,7 @@
 
 Site institucional da **Almeida Stack Tecnologia Ltda**, empresa brasileira de
 desenvolvimento de software sob medida e suporte em tecnologia da informação:
-sistemas web, APIs, aplicativos, software desktop, nuvem e IoT — além de produtos
+sistemas web, APIs, aplicativos, software desktop, nuvem e IoT, além de produtos
 próprios, como o [MintSkins](https://mintskins.com).
 
 <p align="center">
