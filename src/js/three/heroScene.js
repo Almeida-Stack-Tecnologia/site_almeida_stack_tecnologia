@@ -28,7 +28,8 @@ export function mountHeroScene(stageEl, canvasEl) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
-  camera.position.set(0, 0.12, 7.6);
+  const CAMERA_Z = 7.6;
+  camera.position.set(0, 0.12, CAMERA_Z);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
@@ -56,6 +57,13 @@ export function mountHeroScene(stageEl, canvasEl) {
 
   const BASE_X = -0.14;
   const BASE_Y = 0.24;
+  // Tempo sem mexer o mouse até a escultura voltar sozinha à pose inicial.
+  const IDLE_RESET_MS = 5000;
+  // Volta à pose inicial (rad/s e rad/s²): segue no sentido do último giro, mantendo a
+  // velocidade que tinha; parada, ganha velocidade devagar. Depois freia até a pose.
+  const RETURN_MIN_SPEED = 1.6;
+  const RETURN_ACCEL = 1.0;
+  const RETURN_DECEL = 1.0;
   const state = {
     rotY: BASE_Y,
     velY: 0,
@@ -68,27 +76,38 @@ export function mountHeroScene(stageEl, canvasEl) {
     isVisible: true,
     elapsed: 0,
     scroll: 0,
+    lastInput: performance.now(),
+    lastDir: 1,
+    returnDir: 1,
+    returnDecel: RETURN_DECEL,
   };
 
+  // O canvas é maior que a área do palco (folga no CSS) para a escultura não ser
+  // cortada nas bordas ao girar; a câmera recua na mesma proporção e o tamanho
+  // na tela continua o mesmo.
   function resize() {
-    const rect = stageEl.getBoundingClientRect();
+    const rect = canvasEl.getBoundingClientRect();
+    const stageHeight = Math.max(1, stageEl.getBoundingClientRect().height);
     const width = Math.max(1, Math.floor(rect.width));
     const height = Math.max(1, Math.floor(rect.height));
     camera.aspect = width / height;
+    camera.position.z = CAMERA_Z * (height / stageHeight);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
 
-  // Passar o mouse gira a escultura na direção do movimento (com inércia) e a
-  // rotação fica onde parou. Só um clique sem arrastar volta à posição inicial.
+  // Passar o mouse gira a escultura na direção do movimento (com inércia). Ela volta
+  // à pose inicial com um clique sem arrastar ou depois de 5s sem interação.
   function onPointerMove(event) {
     if (state.lastX !== null) {
       // Só o movimento horizontal conta: a escultura gira em torno do eixo vertical.
       const dx = event.clientX - state.lastX;
+      if (dx) state.lastDir = Math.sign(dx);
       state.velY += dx * 0.0016;
       // Limite de velocidade para um empurrão forte não virar um giro descontrolado.
       state.velY = Math.max(-0.26, Math.min(0.26, state.velY));
       state.resetting = false;
+      state.lastInput = performance.now();
     }
     state.lastX = event.clientX;
     state.lastY = event.clientY;
@@ -102,16 +121,29 @@ export function mountHeroScene(stageEl, canvasEl) {
   function onPointerDown(event) {
     state.downX = event.clientX;
     state.downY = event.clientY;
+    state.lastInput = performance.now();
+  }
+
+  // Volta até a próxima pose inicial no mesmo sentido em que a escultura girava.
+  function startReset() {
+    const speed = Math.abs(state.velY * 60);
+    const dir = speed > 0.05 ? Math.sign(state.velY) : state.lastDir;
+    const turns = (state.rotY - BASE_Y) / (Math.PI * 2);
+    let targetY = BASE_Y + (dir > 0 ? Math.ceil(turns) : Math.floor(turns)) * Math.PI * 2;
+    if (Math.abs(targetY - state.rotY) < 0.0005) return;
+    // Rápida demais para frear até ali com suavidade: dá mais uma volta.
+    while (speed * speed > 2 * RETURN_DECEL * 3 * Math.abs(targetY - state.rotY)) targetY += dir * Math.PI * 2;
+    state.targetY = targetY;
+    state.returnDir = dir;
+    state.returnDecel = Math.max(RETURN_DECEL, (speed * speed) / (2 * Math.abs(targetY - state.rotY)));
+    state.velY = dir * speed / 60;
+    state.resetting = true;
   }
 
   function onPointerUp(event) {
     const moved = Math.hypot(event.clientX - state.downX, event.clientY - state.downY);
     if (moved > 6) return;
-    // Volta pelo caminho mais curto até a pose inicial.
-    const turns = Math.round((state.rotY - BASE_Y) / (Math.PI * 2));
-    state.targetY = BASE_Y + turns * Math.PI * 2;
-    state.velY = 0;
-    state.resetting = true;
+    startReset();
   }
 
   const resizeObserver = new ResizeObserver(resize);
@@ -143,17 +175,30 @@ export function mountHeroScene(stageEl, canvasEl) {
 
     // O giro pelo mouse vale sempre: é movimento que a própria pessoa provoca.
     if (state.resetting) {
-      const ease = 1 - Math.exp(-4 * dt);
-      state.rotY += (state.targetY - state.rotY) * ease;
-      if (Math.abs(state.rotY - state.targetY) < 0.001) {
+      const dir = state.returnDir;
+      const remaining = (state.targetY - state.rotY) * dir;
+      let speed = Math.abs(state.velY * 60);
+      // Parada ou lenta: acelera devagar até a velocidade mínima da volta.
+      if (speed < RETURN_MIN_SPEED) speed = Math.min(RETURN_MIN_SPEED, speed + RETURN_ACCEL * dt);
+      // Freio com desaceleração constante para parar exatamente na pose inicial.
+      speed = Math.min(speed, Math.sqrt(2 * state.returnDecel * Math.max(0, remaining)));
+      const step = Math.max(speed * dt, 0.0002);
+      if (step >= remaining) {
         state.rotY = BASE_Y;
+        state.velY = 0;
         state.resetting = false;
+      } else {
+        state.rotY += dir * step;
+        state.velY = (dir * speed) / 60;
       }
     } else {
       // Inércia: a velocidade vai diminuindo, mas a rotação acumulada permanece.
       const friction = Math.exp(-1.4 * dt);
       state.velY *= friction;
       state.rotY += state.velY * dt * 60;
+
+      const idleFor = performance.now() - state.lastInput;
+      if (idleFor > IDLE_RESET_MS && state.rotY !== BASE_Y) startReset();
     }
 
     // Com "reduzir movimento" ligado, ficam de fora a flutuação automática e o giro ao rolar.
