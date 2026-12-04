@@ -130,7 +130,13 @@ export function mountHeroScene(stageEl, canvasEl) {
   const timer = new THREE.Timer();
   timer.connect(document);
 
-  renderer.setAnimationLoop(() => {
+  // Compila os shaders antes do primeiro quadro, sem travar a thread principal onde houver suporte.
+  let disposed = false;
+  renderer.compileAsync(scene, camera).catch(() => {}).then(() => {
+    if (!disposed) renderer.setAnimationLoop(animate);
+  });
+
+  function animate() {
     if (!state.isVisible) return;
     timer.update();
     const dt = Math.min(timer.getDelta(), 0.05);
@@ -173,9 +179,10 @@ export function mountHeroScene(stageEl, canvasEl) {
     }
 
     renderer.render(scene, camera);
-  });
+  }
 
   return () => {
+    disposed = true;
     renderer.setAnimationLoop(null);
     stopVisibility();
     resizeObserver.disconnect();
